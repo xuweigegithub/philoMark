@@ -1,0 +1,74 @@
+{
+  "name": "code4u",
+  "displayName": "Code4U",
+  "description": "帮你写 - AI 驱动的协作式 Markdown 编辑器",
+  "version": "0.0.1",
+  "publisher": "code4u-author",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/code4u.git"
+  },
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code4u.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "code4u.welcome",
+        "title": "Code4U: 欢迎页面"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "code4u-sidebar",
+          "title": "Code4U",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "code4u-sidebar": [
+        {
+          "type": "webview",
+          "id": "code4u.sidebarView",
+          "name": "Code4U"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  }
+}

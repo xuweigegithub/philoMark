@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+dist-tsc/
+
+# IDE Build
+ide/build/
+ide/out/
+
+# VSCode Build
+vscode/out/
+*.vsix
+
+# OS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+
+# Build scripts
+sh/build/

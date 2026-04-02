@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.code4u.intellij</id>
+    <name>帮你写</name>
+    <vendor email="code4u@example.com" url="https://github.com/example/code4u">帮你写</vendor>
+
+    <description><![CDATA[
+    <h2>帮你写 - 协同 Markdown 编辑器</h2>
+    <p>一个在 IntelliJ IDEA 中使用的协同 Markdown 编辑器插件。</p>
+    <ul>
+        <li>侧边栏工具窗口</li>
+        <li>欢迎面板</li>
+        <li>Markdown 协同编辑</li>
+    </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>0.0.1</h3>
+    <ul>
+        <li>初始版本 - 适配 IntelliJ IDEA</li>
+        <li>添加侧边栏工具窗口</li>
+        <li>添加欢迎面板</li>
+    </ul>
+    ]]></change-notes>
+
+    <!-- Product and platform compatibility -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window (equivalent to VS Code sidebar webview) -->
+        <toolWindow
+                id="Code4U"
+                anchor="right"
+                factoryClass="com.code4u.intellij.toolwindow.Code4UToolWindowFactory"
+                icon="/icons/toolwindow.svg"
+        />
+
+        <!-- Startup activity to show welcome on first run -->
+        <postStartupActivity
+                implementation="com.code4u.intellij.startup.WelcomeStartupActivity"
+        />
+
+        <!-- Application-level service for state management -->
+        <applicationService
+                serviceImplementation="com.code4u.intellij.services.Code4USettingsService"
+        />
+
+        <!-- File editor provider for welcome page -->
+        <fileEditorProvider
+                implementation="com.code4u.intellij.welcome.WelcomeEditorProvider"
+        />
+
+        <!-- Notification group -->
+        <notificationGroup
+                id="帮你写 Notifications"
+                displayType="BALLOON"
+        />
+    </extensions>
+
+    <actions>
+        <!-- Action Group in Tools menu -->
+        <group id="Code4U.ActionGroup" text="帮你写" description="帮你写 actions" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <!-- Hello World action -->
+            <action
+                    id="Code4U.HelloWorld"
+                    class="com.code4u.intellij.actions.HelloWorldAction"
+                    text="Hello World"
+                    description="显示 Hello World 消息"
+                    icon="AllIcons.General.Information"
+            />
+
+            <!-- Welcome page action -->
+            <action
+                    id="Code4U.Welcome"
+                    class="com.code4u.intellij.actions.WelcomeAction"
+                    text="欢迎页面"
+                    description="打开帮你写欢迎页面"
+                    icon="AllIcons.General.Web"
+            />
+        </group>
+    </actions>
+</idea-plugin>

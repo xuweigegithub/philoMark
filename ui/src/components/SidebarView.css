@@ -1,0 +1,88 @@
+/* ============================================================
+   SidebarView styles — shared across VS Code & IntelliJ
+   All classes prefixed with `nc-sidebar-` to avoid collisions.
+   ============================================================ */
+
+.nc-sidebar-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+.nc-sidebar-header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #313244;
+}
+
+.nc-sidebar-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #cba6f7, #89b4fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.nc-sidebar-header p {
+  font-size: 12px;
+  color: #6c7086;
+}
+
+.nc-sidebar-section {
+  margin-bottom: 20px;
+}
+
+.nc-sidebar-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6c7086;
+  margin-bottom: 8px;
+}
+
+.nc-sidebar-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  color: #cdd6f4;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.nc-sidebar-btn:hover {
+  background: #45475a;
+  border-color: #585b70;
+  transform: translateY(-1px);
+}
+
+.nc-sidebar-btn-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.nc-sidebar-empty {
+  color: #6c7086;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.nc-sidebar-status {
+  margin-top: 24px;
+  padding: 12px;
+  background: rgba(137, 180, 250, 0.1);
+  border: 1px solid rgba(137, 180, 250, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #89b4fa;
+}

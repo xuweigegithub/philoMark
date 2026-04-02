@@ -1,0 +1,26 @@
+# IntelliJ IDEA project files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Gradle build output
+build/
+out/
+
+# Gradle cache
+.gradle/
+
+# IntelliJ Platform SDK (auto-downloaded, ~1GB)
+.intellijPlatform/
+
+# Kotlin compiler cache
+.kotlin/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Webview (React) frontend
+webview/node_modules/
+src/main/resources/webview/
