@@ -1,12 +1,12 @@
 {
-  "name": "code4u",
-  "displayName": "Code4U",
+  "name": "philomark",
+  "displayName": "PhiloMark",
   "description": "帮你写 - AI 驱动的协作式 Markdown 编辑器",
   "version": "0.0.1",
-  "publisher": "code4u-author",
+  "publisher": "philomark-author",
   "repository": {
     "type": "git",
-    "url": "https://github.com/example/code4u.git"
+    "url": "https://github.com/example/philomark.git"
   },
   "engines": {
     "vscode": "^1.107.0"
@@ -20,29 +20,37 @@
   "contributes": {
     "commands": [
       {
-        "command": "code4u.helloWorld",
+        "command": "philomark.helloWorld",
         "title": "Hello World"
       },
       {
-        "command": "code4u.welcome",
-        "title": "Code4U: 欢迎页面"
+        "command": "philomark.welcome",
+        "title": "PhiloMark: 欢迎页面"
+      },
+      {
+        "command": "philomark.admin",
+        "title": "PhiloMark: 管理后台"
+      },
+      {
+        "command": "philomark.app",
+        "title": "PhiloMark: 用户页面"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "code4u-sidebar",
-          "title": "Code4U",
+          "id": "philomark-sidebar",
+          "title": "PhiloMark",
           "icon": "media/sidebar-icon.svg"
         }
       ]
     },
     "views": {
-      "code4u-sidebar": [
+      "philomark-sidebar": [
         {
           "type": "webview",
-          "id": "code4u.sidebarView",
-          "name": "Code4U"
+          "id": "philomark.sidebarView",
+          "name": "PhiloMark"
         }
       ]
     }

@@ -1,4 +1,4 @@
-# Code4U IntelliJ IDEA Plugin
+# PhiloMark IntelliJ IDEA Plugin
 
 IntelliJ IDEA 插件框架，负责：
 - 工具窗口（侧边栏）
@@ -29,7 +29,7 @@ cd .. && ./sh/build.sh ide
 
 ```
 src/main/
-├── kotlin/com/code4u/intellij/
+├── kotlin/com/philomark/intellij/
 │   ├── actions/          # 菜单动作
 │   ├── toolwindow/       # 侧边栏工具窗口
 │   ├── welcome/          # 欢迎页 Editor

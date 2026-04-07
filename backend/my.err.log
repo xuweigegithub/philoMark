@@ -1,0 +1,6 @@
+panic: CollectionExists() failed: panda-wiki: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:6334: connect: connection refused"
+
+goroutine 1 [running]:
+main.main()
+	/Users/xuweige/projects/aiProjects/philoMark/backend/cmd/api/main.go:10 +0x194
+exit status 2

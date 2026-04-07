@@ -1,0 +1,26 @@
+pg:
+  dsn: "host=127.0.0.1 user=panda-wiki password=panda-wiki-secret dbname=panda-wiki port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+
+mq:
+  type: nats
+  nats:
+    server: "nats://127.0.0.1:4222"
+    user: "panda-wiki"
+    password: ""
+
+vector:
+  provider: qdrant
+  qdrant:
+    host: "127.0.0.1"
+    port: 6334
+    api_key: ""
+    collection: "panda-wiki"
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+
+s3:
+  endpoint: "127.0.0.1:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin"

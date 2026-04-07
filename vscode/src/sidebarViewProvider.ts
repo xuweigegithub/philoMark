@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 export class SidebarViewProvider implements vscode.WebviewViewProvider {
-  public static readonly viewType = 'code4u.sidebarView';
+  public static readonly viewType = 'philomark.sidebarView';
 
   private _view?: vscode.WebviewView;
 
@@ -34,6 +34,12 @@ export class SidebarViewProvider implements vscode.WebviewViewProvider {
             'workbench.action.files.newUntitledFile'
           );
           return;
+        case 'openApp':
+          vscode.commands.executeCommand('philomark.app');
+          return;
+        case 'openAdmin':
+          vscode.commands.executeCommand('philomark.admin');
+          return;
       }
     });
   }
@@ -52,10 +58,11 @@ export class SidebarViewProvider implements vscode.WebviewViewProvider {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'none';
+      img-src ${webview.cspSource} https: data: blob:;
       style-src ${webview.cspSource} 'unsafe-inline' https://fonts.googleapis.com;
-      font-src https://fonts.gstatic.com;
+      font-src ${webview.cspSource} https://fonts.gstatic.com data:;
       script-src 'nonce-${nonce}';">
-  <title>Code4U</title>
+  <title>PhiloMark</title>
 </head>
 <body>
   <div id="root"></div>

@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { BridgeContext } from '../../bridge'
 import WelcomeView from '../../components/WelcomeView'
 import SidebarView from '../../components/SidebarView'
+import AdminView from '../../components/AdminView'
+import AppView from '../../components/AppView'
 import { JcefBridge } from './jcef-bridge'
 import '../../styles/global.css'
 
@@ -26,6 +28,10 @@ function App() {
     switch (panel) {
       case 'sidebar':
         return <SidebarView platformName="IntelliJ IDEA" />
+      case 'admin':
+        return <AdminView platformName="IntelliJ IDEA" />
+      case 'app':
+        return <AppView platformName="IntelliJ IDEA" />
       case 'welcome':
       default:
         return <WelcomeView platformName="IntelliJ IDEA" />

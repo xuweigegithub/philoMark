@@ -6,16 +6,28 @@ import { resolve } from 'path'
 
 const target = process.env.BUILD_TARGET // 'vscode' | 'ide'
 
+const commonAlias = {
+  '@': resolve(__dirname, 'src'),
+  'next/navigation': resolve(__dirname, 'src/mocks/next-navigation.ts'),
+  'next/image': resolve(__dirname, 'src/mocks/next-image.tsx'),
+  'next/link': resolve(__dirname, 'src/mocks/next-link.tsx'),
+  'next/font/local': resolve(__dirname, 'src/mocks/next-font.ts'),
+  'next/headers': resolve(__dirname, 'src/mocks/next-headers.ts'),
+};
+
 // VS Code: single IIFE JS file with CSS injected at runtime
 const vscodeConfig = defineConfig({
   plugins: [react(), cssInjectedByJsPlugin()],
+  resolve: {
+    alias: commonAlias
+  },
   build: {
     outDir: 'dist/vscode',
     emptyOutDir: true,
     lib: {
       entry: resolve(__dirname, 'src/platforms/vscode/index.tsx'),
       formats: ['iife'],
-      name: 'Code4UWebview',
+      name: 'PhiloMarkWebview',
       fileName: () => 'webview.js',
     },
     rollupOptions: {
@@ -31,6 +43,9 @@ const vscodeConfig = defineConfig({
 // IntelliJ: standard Vite build with index.html (for JCEF)
 const ideConfig = defineConfig({
   plugins: [react(), viteSingleFile()],
+  resolve: {
+    alias: commonAlias
+  },
   base: './', // Relative paths for JCEF local file loading
   build: {
     outDir: 'dist/ide',

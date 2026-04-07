@@ -1,4 +1,4 @@
-# Code4U / 帮你写
+# PhiloMark / 帮你写
 
 > AI 驱动的协作式 Markdown 编辑器，支持 VS Code 和 IntelliJ IDEA 双平台。
 
@@ -44,19 +44,19 @@ bangnixie/
 │
 ├── ide/                             # 🟠 IntelliJ IDEA 插件（仅框架代码）
 │   ├── src/main/
-│   │   ├── kotlin/com/code4u/intellij/
+│   │   ├── kotlin/com/philomark/intellij/
 │   │   │   ├── actions/             #   菜单动作
 │   │   │   │   ├── HelloWorldAction.kt
 │   │   │   │   └── WelcomeAction.kt
 │   │   │   ├── toolwindow/          #   侧边栏工具窗口
-│   │   │   │   └── Code4UToolWindowFactory.kt
+│   │   │   │   └── PhiloMarkToolWindowFactory.kt
 │   │   │   ├── welcome/             #   欢迎页 Editor
 │   │   │   │   ├── WelcomePanel.kt
 │   │   │   │   └── WelcomeEditorProvider.kt
 │   │   │   ├── webview/             #   JCEF Webview 管理器
 │   │   │   │   └── WebviewManager.kt
 │   │   │   ├── services/            #   持久化设置
-│   │   │   │   └── Code4USettingsService.kt
+│   │   │   │   └── PhiloMarkSettingsService.kt
 │   │   │   └── startup/             #   启动活动
 │   │   │       └── WelcomeStartupActivity.kt
 │   │   └── resources/
@@ -71,8 +71,8 @@ bangnixie/
 │   └── build.sh                     # 🔧 一键构建脚本
 │
 └── dist/                            # 📤 构建产物（git ignored）
-    ├── vscode/code4u-x.x.x.vsix
-    └── ide/code4u-intellij-x.x.x.zip
+    ├── vscode/philomark-x.x.x.vsix
+    └── ide/philomark-intellij-x.x.x.zip
 ```
 
 ## 核心设计
@@ -155,8 +155,8 @@ cd ide && ./gradlew runIde
 
 ### 安装产物
 
-- **VS Code**: `dist/vscode/code4u-x.x.x.vsix` → VS Code 中执行 `Extensions: Install from VSIX`
-- **IntelliJ**: `dist/ide/code4u-intellij-x.x.x.zip` → `Settings → Plugins → ⚙ → Install from Disk`
+- **VS Code**: `dist/vscode/philomark-x.x.x.vsix` → VS Code 中执行 `Extensions: Install from VSIX`
+- **IntelliJ**: `dist/ide/philomark-intellij-x.x.x.zip` → `Settings → Plugins → ⚙ → Install from Disk`
 
 ## 开发指南
 

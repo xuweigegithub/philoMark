@@ -9,11 +9,19 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "dist",
-    "rootDir": "src",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "next/navigation": ["./src/mocks/next-navigation.ts"],
+      "next/image": ["./src/mocks/next-image.tsx"],
+      "next/link": ["./src/mocks/next-link.tsx"],
+      "next/font/local": ["./src/mocks/next-font.ts"],
+      "next/headers": ["./src/mocks/next-headers.ts"]
+    }
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]

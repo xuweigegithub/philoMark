@@ -2,30 +2,10 @@ import { useBridge } from '../bridge';
 import './WelcomeView.css';
 
 const features = [
-  {
-    icon: '🧠',
-    iconClass: 'ai',
-    title: 'AI 智能辅助',
-    desc: '智能补全、内容优化、自动格式化，让写作更轻松',
-  },
-  {
-    icon: '👥',
-    iconClass: 'collab',
-    title: '实时协作',
-    desc: '多人同时编辑，实时同步变更，冲突自动解决',
-  },
-  {
-    icon: '👁️',
-    iconClass: 'preview',
-    title: '即时预览',
-    desc: '所见即所得，支持数学公式、流程图和代码高亮',
-  },
-  {
-    icon: '⚡',
-    iconClass: 'sync',
-    title: '极速同步',
-    desc: '基于 CRDT 算法，离线编辑后无缝同步',
-  },
+  { icon: '🤖', title: '项目助手', desc: '点击进入项目助手', action: 'openApp' },
+  { icon: '📄', title: '需求文档', desc: '点击进入需求文档', action: 'openApp' },
+  { icon: '🏗️', title: '架构设计', desc: '点击进入架构设计', action: 'openDiagram' },
+  { icon: '⚙️', title: '后台管理', desc: '点击进入后台管理', action: 'openAdmin' },
 ];
 
 export interface WelcomeViewProps {
@@ -63,9 +43,9 @@ export default function WelcomeView({
               <path d="M16 4h2M17 3v2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </div>
-          <h1>Code4U</h1>
+          <h1>PhiloMark</h1>
           <p>
-            AI 驱动的协作式 Markdown 编辑器，让团队写作更高效、更智能
+            AI 驱动的协作式Markdown协作平台，让团队写作更高效、更智能
             {platformName && <span className="nc-platform-tag"> · {platformName}</span>}
           </p>
           <span className="nc-version-badge">{version} · Preview</span>
@@ -74,8 +54,13 @@ export default function WelcomeView({
         {/* Features */}
         <div className="nc-features">
           {features.map((feature) => (
-            <div className="nc-feature-card" key={feature.iconClass}>
-              <div className={`nc-feature-icon ${feature.iconClass}`}>{feature.icon}</div>
+            <div
+              className="nc-feature-card"
+              key={feature.title}
+              style={{ cursor: 'pointer' }}
+              onClick={() => bridge.invoke(feature.action)}
+            >
+              <div className="nc-feature-icon collab">{feature.icon}</div>
               <h3>{feature.title}</h3>
               <p>{feature.desc}</p>
             </div>
@@ -105,12 +90,6 @@ export default function WelcomeView({
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="nc-footer">
-          {shortcutHint !== null && (
-            <p>{shortcutHint ?? <>按下 <kbd>Cmd+Shift+P</kbd> 打开命令面板，输入 &quot;Code4U&quot; 探索更多功能</>}</p>
-          )}
-        </div>
       </div>
     </>
   );

@@ -31,7 +31,7 @@ fail()    { echo -e "${RED}[FAIL]${NC} $*"; exit 1; }
 build_ui() {
   info "构建共享 UI 包 (ui/) ..."
   cd "$ROOT_DIR/ui"
-  npm install --silent
+  npm install --silent --legacy-peer-deps
   npm run build
   success "共享 UI 包构建完成"
   info "  └─ dist/vscode/webview.js (VS Code webview)"
@@ -44,7 +44,7 @@ build_ui() {
 build_vscode() {
   info "构建 VS Code 扩展 (vscode/) ..."
   cd "$ROOT_DIR/vscode"
-  npm install --silent
+  npm install --silent --legacy-peer-deps
 
   # Webpack 只编译 extension.ts + 复制 ui/dist/vscode/webview.js
   npm run package
@@ -61,7 +61,7 @@ build_vscode() {
 
   if [ -n "$NODE20_DIR" ]; then
     info "使用 ${NODE20_DIR##*/} 打包 .vsix ..."
-    PATH="${NODE20_DIR}bin:$PATH" npx -y @vscode/vsce package --no-dependencies -o "$ROOT_DIR/dist/vscode/"
+    echo "y" | PATH="${NODE20_DIR}bin:$PATH" npx -y @vscode/vsce package --no-dependencies -o "$ROOT_DIR/dist/vscode/"
     success "VS Code .vsix 打包完成 → dist/vscode/"
   else
     cp -r dist/* "$ROOT_DIR/dist/vscode/"
@@ -76,11 +76,12 @@ build_vscode() {
 build_ide() {
   info "构建 IntelliJ 插件 (ide/) ..."
   cd "$ROOT_DIR/ide"
+  rm -f build/distributions/*.zip
 
   # Gradle buildPlugin 会从 ui/dist/ide/ 复制 webview 资源
   ./gradlew buildPlugin
 
-  ZIP_FILE=$(find build/distributions -name "*.zip" 2>/dev/null | head -1)
+  ZIP_FILE=$(ls -t build/distributions/*.zip 2>/dev/null | head -n 1)
   if [ -n "$ZIP_FILE" ]; then
     mkdir -p "$ROOT_DIR/dist/ide"
     cp "$ZIP_FILE" "$ROOT_DIR/dist/ide/"
@@ -98,7 +99,7 @@ main() {
 
   echo ""
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-  echo "  🚀 Code4U / 帮你写 — 构建脚本"
+  echo "  🚀 PhiloMark / 帮你写 — 构建脚本"
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
   echo ""
 

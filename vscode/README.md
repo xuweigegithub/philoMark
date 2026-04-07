@@ -1,7 +1,7 @@
-# Code4U VS Code Extension
+# PhiloMark VS Code Extension
 
 VS Code 扩展框架，负责：
-- 注册命令（`code4u.welcome`, `code4u.helloWorld`）
+- 注册命令（`philomark.welcome`, `philomark.helloWorld`）
 - 管理 Webview Panel（欢迎页）和 Webview View（侧边栏）
 - 加载 `ui/` 构建的 `webview.js`
 

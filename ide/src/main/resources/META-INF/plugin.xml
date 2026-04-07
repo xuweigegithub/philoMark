@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <idea-plugin>
-    <id>com.code4u.intellij</id>
+    <id>com.philomark.intellij</id>
     <name>帮你写</name>
-    <vendor email="code4u@example.com" url="https://github.com/example/code4u">帮你写</vendor>
+    <vendor email="philomark@example.com" url="https://github.com/example/philomark">帮你写</vendor>
 
     <description><![CDATA[
     <h2>帮你写 - 协同 Markdown 编辑器</h2>
@@ -29,25 +29,35 @@
     <extensions defaultExtensionNs="com.intellij">
         <!-- Tool Window (equivalent to VS Code sidebar webview) -->
         <toolWindow
-                id="Code4U"
+                id="PhiloMark"
                 anchor="right"
-                factoryClass="com.code4u.intellij.toolwindow.Code4UToolWindowFactory"
+                factoryClass="com.philomark.intellij.toolwindow.PhiloMarkToolWindowFactory"
                 icon="/icons/toolwindow.svg"
         />
 
         <!-- Startup activity to show welcome on first run -->
         <postStartupActivity
-                implementation="com.code4u.intellij.startup.WelcomeStartupActivity"
+                implementation="com.philomark.intellij.startup.WelcomeStartupActivity"
         />
 
         <!-- Application-level service for state management -->
         <applicationService
-                serviceImplementation="com.code4u.intellij.services.Code4USettingsService"
+                serviceImplementation="com.philomark.intellij.services.PhiloMarkSettingsService"
         />
 
         <!-- File editor provider for welcome page -->
         <fileEditorProvider
-                implementation="com.code4u.intellij.welcome.WelcomeEditorProvider"
+                implementation="com.philomark.intellij.welcome.WelcomeEditorProvider"
+        />
+
+        <!-- File editor provider for admin page -->
+        <fileEditorProvider
+                implementation="com.philomark.intellij.admin.AdminEditorProvider"
+        />
+
+        <!-- File editor provider for app page -->
+        <fileEditorProvider
+                implementation="com.philomark.intellij.app.AppEditorProvider"
         />
 
         <!-- Notification group -->
@@ -59,13 +69,13 @@
 
     <actions>
         <!-- Action Group in Tools menu -->
-        <group id="Code4U.ActionGroup" text="帮你写" description="帮你写 actions" popup="true">
+        <group id="PhiloMark.ActionGroup" text="帮你写" description="帮你写 actions" popup="true">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
 
             <!-- Hello World action -->
             <action
-                    id="Code4U.HelloWorld"
-                    class="com.code4u.intellij.actions.HelloWorldAction"
+                    id="PhiloMark.HelloWorld"
+                    class="com.philomark.intellij.actions.HelloWorldAction"
                     text="Hello World"
                     description="显示 Hello World 消息"
                     icon="AllIcons.General.Information"
@@ -73,11 +83,29 @@
 
             <!-- Welcome page action -->
             <action
-                    id="Code4U.Welcome"
-                    class="com.code4u.intellij.actions.WelcomeAction"
+                    id="PhiloMark.Welcome"
+                    class="com.philomark.intellij.actions.WelcomeAction"
                     text="欢迎页面"
                     description="打开帮你写欢迎页面"
                     icon="AllIcons.General.Web"
+            />
+
+            <!-- Admin page action -->
+            <action
+                    id="PhiloMark.Admin"
+                    class="com.philomark.intellij.actions.AdminAction"
+                    text="管理后台"
+                    description="打开帮你写管理后台页面"
+                    icon="AllIcons.General.Settings"
+            />
+
+            <!-- App page action -->
+            <action
+                    id="PhiloMark.App"
+                    class="com.philomark.intellij.actions.AppAction"
+                    text="用户页"
+                    description="打开帮你写用户页面"
+                    icon="AllIcons.General.User"
             />
         </group>
     </actions>

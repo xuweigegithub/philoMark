@@ -1,28 +1,32 @@
 import * as vscode from 'vscode';
 
-export class WelcomePanel {
-  public static currentPanel: WelcomePanel | undefined;
-  public static readonly viewType = 'code4u.welcome';
+export class PhiloMarkPanel {
+  public static currentPanels: Map<string, PhiloMarkPanel> = new Map();
 
   private readonly _panel: vscode.WebviewPanel;
   private readonly _extensionUri: vscode.Uri;
+  private readonly _viewType: string;
   private _disposables: vscode.Disposable[] = [];
 
-  public static createOrShow(extensionUri: vscode.Uri) {
+  public static createOrShow(extensionUri: vscode.Uri, viewType: string, title: string, path?: string) {
     const column = vscode.window.activeTextEditor
       ? vscode.window.activeTextEditor.viewColumn
       : undefined;
 
-    // If we already have a panel, show it
-    if (WelcomePanel.currentPanel) {
-      WelcomePanel.currentPanel._panel.reveal(column);
+    // If we already have a panel for this view, show it
+    const existingPanel = PhiloMarkPanel.currentPanels.get(viewType);
+    if (existingPanel) {
+      if (path) {
+        existingPanel._panel.webview.html = existingPanel._getHtmlForWebview(existingPanel._panel.webview, viewType, path);
+      }
+      existingPanel._panel.reveal(column);
       return;
     }
 
     // Otherwise, create a new panel
     const panel = vscode.window.createWebviewPanel(
-      WelcomePanel.viewType,
-      'Welcome - Code4U',
+      `philomark.${viewType}`,
+      title,
       column || vscode.ViewColumn.One,
       {
         enableScripts: true,
@@ -30,13 +34,15 @@ export class WelcomePanel {
       }
     );
 
-    WelcomePanel.currentPanel = new WelcomePanel(panel, extensionUri);
+    const newPanel = new PhiloMarkPanel(panel, extensionUri, viewType, path);
+    PhiloMarkPanel.currentPanels.set(viewType, newPanel);
   }
 
-  private constructor(panel: vscode.WebviewPanel, extensionUri: vscode.Uri) {
+  private constructor(panel: vscode.WebviewPanel, extensionUri: vscode.Uri, viewType: string, path?: string) {
     this._panel = panel;
     this._extensionUri = extensionUri;
-    this._panel.webview.html = this._getHtmlForWebview(this._panel.webview);
+    this._viewType = viewType;
+    this._panel.webview.html = this._getHtmlForWebview(this._panel.webview, this._viewType, path);
 
     // Listen for when the panel is disposed
     this._panel.onDidDispose(() => this.dispose(), null, this._disposables);
@@ -55,6 +61,15 @@ export class WelcomePanel {
               'workbench.action.files.newUntitledFile'
             );
             return;
+          case 'openApp':
+            vscode.commands.executeCommand('philomark.app');
+            return;
+          case 'openAdmin':
+            vscode.commands.executeCommand('philomark.admin');
+            return;
+          case 'openDiagram':
+            vscode.commands.executeCommand('philomark.app', '/diagram/edit');
+            return;
         }
       },
       null,
@@ -63,7 +78,7 @@ export class WelcomePanel {
   }
 
   public dispose() {
-    WelcomePanel.currentPanel = undefined;
+    PhiloMarkPanel.currentPanels.delete(this._viewType);
     this._panel.dispose();
     while (this._disposables.length) {
       const d = this._disposables.pop();
@@ -73,7 +88,7 @@ export class WelcomePanel {
     }
   }
 
-  private _getHtmlForWebview(webview: vscode.Webview): string {
+  private _getHtmlForWebview(webview: vscode.Webview, viewType: string, path?: string): string {
     // Get the URI to the React bundle
     const scriptUri = webview.asWebviewUri(
       vscode.Uri.joinPath(this._extensionUri, 'dist', 'webview.js')
@@ -89,13 +104,14 @@ export class WelcomePanel {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'none';
+      img-src ${webview.cspSource} https: data: blob:;
       style-src ${webview.cspSource} 'unsafe-inline' https://fonts.googleapis.com;
-      font-src https://fonts.gstatic.com;
+      font-src ${webview.cspSource} https://fonts.gstatic.com data:;
       script-src 'nonce-${nonce}';">
-  <title>Welcome - Code4U</title>
+  <title>PhiloMark</title>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root" data-view="${viewType}" ${path ? `data-path="${path}"` : ''}></div>
   <script nonce="${nonce}" src="${scriptUri}"></script>
 </body>
 </html>`;
